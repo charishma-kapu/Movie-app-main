@@ -1,0 +1,352 @@
+/* ---------------------------------------------
+   Tokens
+--------------------------------------------- */
+:root {
+    --bg: #141316;
+    --bg-raised: #1c1a1e;
+    --paper: #f2ecdd;
+    --paper-dim: #c9c2b0;
+    --velvet: #b23a3a;
+    --velvet-dim: #7a2828;
+    --gold: #e8b23d;
+    --green: #4caf7d;
+    --orange: #e8a13d;
+    --red: #c94f4f;
+
+    --font-display: "Bebas Neue", sans-serif;
+    --font-body: "Inter", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(circle at 15% 10%, rgba(178, 58, 58, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(232, 178, 61, 0.06), transparent 35%);
+    font-family: var(--font-body);
+    color: var(--paper);
+    margin: 0;
+    min-height: 100vh;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ---------------------------------------------
+   Marquee header — film-strip sprocket border
+--------------------------------------------- */
+.marquee {
+    background-color: var(--bg-raised);
+    border-bottom: 3px solid var(--velvet);
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.marquee::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -7px;
+    height: 10px;
+    background-image: radial-gradient(circle, var(--bg) 3px, transparent 3px);
+    background-size: 22px 10px;
+    background-repeat: repeat-x;
+    background-position: 11px center;
+}
+
+.marquee__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.1rem 1.5rem 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.brand {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    color: var(--paper);
+    display: inline-flex;
+    gap: 0.35rem;
+    line-height: 1;
+}
+
+.brand__mark--accent {
+    color: var(--velvet);
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.search {
+    background-color: var(--bg);
+    border: 2px solid #35323a;
+    border-radius: 4px;
+    color: var(--paper);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    padding: 0.6rem 1rem;
+    min-width: 240px;
+    transition: border-color 0.2s ease;
+}
+
+.search::placeholder {
+    color: var(--paper-dim);
+}
+
+.search:focus {
+    outline: none;
+    border-color: var(--gold);
+}
+
+.search-btn {
+    background-color: var(--velvet);
+    border: none;
+    border-radius: 4px;
+    color: var(--paper);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem;
+    transition: background-color 0.2s ease;
+}
+
+.search-btn:hover {
+    background-color: var(--velvet-dim);
+}
+
+.search-btn:focus-visible,
+.search:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* ---------------------------------------------
+   Page heading
+--------------------------------------------- */
+.page-heading {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.75rem 1.5rem 0;
+}
+
+.eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--paper-dim);
+    margin: 0;
+}
+
+/* ---------------------------------------------
+   Grid
+--------------------------------------------- */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.25rem 1.25rem 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1.5rem;
+}
+
+.empty-state {
+    text-align: center;
+    font-family: var(--font-mono);
+    color: var(--paper-dim);
+    padding: 3rem 1rem;
+}
+
+/* ---------------------------------------------
+   Ticket-stub movie card (signature element)
+--------------------------------------------- */
+.movie {
+    background-color: var(--bg-raised);
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    animation: riseIn 0.35s ease both;
+}
+
+@keyframes riseIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.movie img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    display: block;
+    background-color: #26232a;
+}
+
+/* the tear-line: notches + dashed perforation, like a torn ticket */
+.movie-info {
+    position: relative;
+    padding: 1.25rem 1rem 1rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.movie-info::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    border-top: 2px dashed rgba(242, 236, 221, 0.25);
+}
+
+.movie-info::after {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: -9px;
+    right: -9px;
+    height: 18px;
+    background:
+        radial-gradient(circle at 0 0, var(--bg) 9px, transparent 9.5px) left / 18px 18px no-repeat,
+        radial-gradient(circle at 100% 0, var(--bg) 9px, transparent 9.5px) right / 18px 18px no-repeat;
+}
+
+.movie-info h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* rating stamp */
+.rating {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.85rem;
+    border: 2px solid currentColor;
+    border-radius: 999px;
+    padding: 0.15rem 0.5rem;
+    white-space: nowrap;
+    transform: rotate(-6deg);
+    flex-shrink: 0;
+}
+
+.rating.green { color: var(--green); }
+.rating.orange { color: var(--orange); }
+.rating.red { color: var(--red); }
+
+.overview {
+    background-color: var(--paper);
+    color: #1c1a1e;
+    padding: 1.5rem;
+    position: absolute;
+    inset: 0;
+    overflow: auto;
+    transform: translateY(101%);
+    transition: transform 0.28s ease;
+}
+
+.overview h4 {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--velvet);
+    margin: 0 0 0.5rem;
+}
+
+.overview p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.movie:hover .overview,
+.movie:focus-within .overview {
+    transform: translateY(0);
+}
+
+/* ---------------------------------------------
+   Loading skeletons
+--------------------------------------------- */
+.skeleton {
+    background-color: var(--bg-raised);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+}
+
+.skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(242, 236, 221, 0.06), transparent);
+    animation: shimmer 1.4s infinite;
+}
+
+.skeleton-poster {
+    aspect-ratio: 2 / 3;
+    width: 100%;
+}
+
+@keyframes shimmer {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+}
+
+/* ---------------------------------------------
+   Reduced motion
+--------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .movie,
+    .overview,
+    .skeleton::after {
+        animation: none;
+        transition: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .marquee__inner {
+        justify-content: center;
+    }
+    .search {
+        min-width: 0;
+        flex: 1;
+    }
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Reel Finder — Movie Recommendations</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="style.css" />
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <header class="marquee">
+            <div class="marquee__inner">
+                <a class="brand" href="#" aria-label="Reel Finder home">
+                    <span class="brand__mark">REEL</span><span class="brand__mark brand__mark--accent">FINDER</span>
+                </a>
+
+                <form id="form" class="search-form" role="search">
+                    <label class="visually-hidden" for="search">Search movies</label>
+                    <input
+                        type="text"
+                        id="search"
+                        name="search"
+                        placeholder="Search for a title…"
+                        class="search"
+                        autocomplete="off"
+                    />
+                    <button type="submit" class="search-btn" aria-label="Search">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </header>
+
+        <section class="page-heading">
+            <p class="eyebrow" id="resultsLabel">Now showing — popular this week</p>
+        </section>
+
+        <main id="main" aria-live="polite"></main>
+
+        <p id="emptyState" class="empty-state" hidden>
+            No tickets to print. Try a different title.
+        </p>
+    </body>
+</html>
